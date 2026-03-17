@@ -1,16 +1,59 @@
-﻿
-Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp2", "ConsoleApp2\ConsoleApp2.csproj", "{509A03E8-CF0D-4143-A2BF-D1583128790E}"
-EndProject
-Global
-	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-		Debug|Any CPU = Debug|Any CPU
-		Release|Any CPU = Release|Any CPU
-	EndGlobalSection
-	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{509A03E8-CF0D-4143-A2BF-D1583128790E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{509A03E8-CF0D-4143-A2BF-D1583128790E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{509A03E8-CF0D-4143-A2BF-D1583128790E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{509A03E8-CF0D-4143-A2BF-D1583128790E}.Release|Any CPU.Build.0 = Release|Any CPU
-	EndGlobalSection
-EndGlobal
+using System;
+using System.Text;
+abstract class Phone
+{
+    protected string model;
+    protected string manufacturer;
+    public void SetModel(string value)
+    {
+        model = value;
+    }
+    public void SetManufacturer(string value)
+    {
+        manufacturer = value;
+    }
+    public string GetModel()
+    {
+        return model;
+    }
+    public string GetManufacturer()
+    {
+        return manufacturer;
+    }
+    public virtual void Call(string number)
+    {
+        Console.WriteLine("Телефон " + manufacturer + " " + model + " дзвонить на номер: " + number);
+    }
+    public abstract void DeviceType();
+}
+class SmartPhone : Phone
+{
+    private int memory;
+    public void SetMemory(int value)
+    {
+        memory = value;
+    }
+    public override void Call(string number)
+    {
+        Console.WriteLine("Смартфон " + manufacturer + " " + model + " здійснює відеодзвінок на номер: " + number);
+    }
+    public override void DeviceType()
+    {
+        Console.WriteLine("Це смартфон з пам'яттю " + memory + " ГБ");
+    }
+}
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.OutputEncoding = Encoding.UTF8;
+        SmartPhone phone1 = new SmartPhone();
+        phone1.SetManufacturer("Samsung");
+        phone1.SetModel("Galaxy S23 Ultra");
+        phone1.SetMemory(512);
+        Console.WriteLine("Виробник: " + phone1.GetManufacturer());
+        Console.WriteLine("Модель: " + phone1.GetModel());
+        phone1.Call("0984444444");
+        phone1.DeviceType();
+    }
+}
